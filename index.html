@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="2つのMBTIタイプから、関係性の特徴を多角的に読み解く相性診断サイトです。">
+  <title>MBTI相性診断</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="logo" href="#" id="logoHome"><span>◆</span> MBTI相性診断</a>
+    <span class="header-note">PERSONALITY ANALYSIS</span>
+  </header>
+
+  <main class="container">
+    <section id="home" class="screen hero">
+      <p class="eyebrow">UNDERSTAND YOUR RELATIONSHIP</p>
+      <p class="overline">16 PERSONALITY TYPES</p>
+      <h1>2人の性格から、<br><span>関係性を読み解く。</span></h1>
+      <p class="lead">2つのMBTIタイプを選択して、<br>恋愛・友情・価値観などの特徴を見てみましょう。</p>
+      <button class="primary wide" id="startButton">相性を診断する <span>→</span></button>
+      <div class="feature-panel">
+        <p class="eyebrow">ANALYSIS CONTENT</p>
+        <h2>8つの視点から詳しく分析</h2>
+        <div class="feature-grid">
+          <article><b>01　総合分析</b><small>2人の基本的な関係性</small></article>
+          <article><b>02　恋愛相性</b><small>距離感・愛情表現</small></article>
+          <article><b>03　友情相性</b><small>友人としての関係</small></article>
+          <article><b>04　価値観</b><small>考え方・判断基準</small></article>
+          <article><b>05　会話・交流</b><small>伝え方・理解の仕方</small></article>
+          <article><b>06　喧嘩・衝突</b><small>すれ違いと対処法</small></article>
+          <article><b>07　長所・短所</b><small>補い合える部分</small></article>
+          <article><b>08　長期的な関係</b><small>関係を続ける工夫</small></article>
+        </div>
+      </div>
+      <p class="disclaimer">本サービスは公式MBTI診断ではありません。性格タイプだけで実際の相性を確定するものではありません。</p>
+    </section>
+
+    <section id="select" class="screen hidden">
+      <p class="eyebrow">STEP 01 / SELECT TYPES</p>
+      <h2 class="page-title">2人のタイプを選択</h2>
+      <p class="muted">それぞれのMBTIタイプを選んでください。</p>
+      <div class="selector-card">
+        <label for="typeA">PERSON A / 1人目</label>
+        <select id="typeA"></select>
+        <p id="descA" class="type-description"></p>
+      </div>
+      <div class="cross">×</div>
+      <div class="selector-card">
+        <label for="typeB">PERSON B / 2人目</label>
+        <select id="typeB"></select>
+        <p id="descB" class="type-description"></p>
+      </div>
+      <p id="validation" class="validation" role="alert"></p>
+      <button class="primary wide" id="analyzeButton">2人の相性を分析する →</button>
+      <button class="secondary wide" id="backButton">トップページに戻る</button>
+    </section>
+
+    <section id="result" class="screen hidden">
+      <div class="result-top">
+        <div><p class="eyebrow">COMPATIBILITY REPORT</p><h2 class="page-title">分析結果</h2></div>
+        <button class="secondary small" id="editButton">タイプを変更</button>
+      </div>
+      <p class="muted">2人の性格傾向から見る関係性</p>
+      <div class="score-card">
+        <p class="eyebrow">YOUR COMBINATION</p>
+        <div class="pair">
+          <div><strong id="resultA">INTJ</strong><small id="nameA"></small></div>
+          <span>×</span>
+          <div><strong id="resultB">ENFP</strong><small id="nameB"></small></div>
+        </div>
+        <div class="score-ring" id="scoreRing"><div><strong id="score">70</strong><small>REFERENCE SCORE / 100</small></div></div>
+        <h3 id="scoreTitle"></h3>
+        <p id="summary" class="summary"></p>
+        <p class="score-note">スコアはサイト独自の参考指標であり、科学的な相性の測定値ではありません。</p>
+      </div>
+      <div class="details-heading"><p class="eyebrow">DETAILED ANALYSIS</p><h2>8つの詳細分析</h2></div>
+      <div id="details"></div>
+      <button class="primary wide" id="againButton">別の組み合わせを診断する</button>
+      <button class="secondary wide" id="copyButton">結果をコピーする</button>
+      <p id="copyStatus" class="copy-status" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer>
+    <b>◆ MBTI相性診断</b>
+    <p>本サービスは公式MBTI診断ではありません。性格タイプは個人のすべてを表すものではありません。</p>
+  </footer>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
